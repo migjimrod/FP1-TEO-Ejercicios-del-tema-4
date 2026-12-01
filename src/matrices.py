@@ -83,8 +83,20 @@ def suma_diagonal(matriz: list[list[int | float]]) -> int | float | None:
     int | float | None: Suma de la diagonal, o None si la matriz no es válida
     o no es cuadrada.
     """
-    # TODO: Implementa esta función
-    pass
+    sumar = 0
+    if es_matriz(matriz):
+        if matriz == []:
+            sumar = 0
+        elif (len(matriz)) == (len(matriz[0])):
+            for i in range(len(matriz)):
+                for j in range(len(matriz[0])):
+                    if i == j:
+                        sumar += matriz[i][j]
+        else:
+            return None
+    else:
+        return None
+    return sumar
 
 
 def transponer(
@@ -100,5 +112,20 @@ def transponer(
     list[list[int | float]] | None: Matriz transpuesta, o None si la matriz
     no es válida.
     """
-    # TODO: Implementa esta función
-    pass
+    if es_matriz(matriz):
+        if matriz == []:
+            return []
+        elif len(matriz[0]) == 0:
+            return []
+        else:
+            matriz_nueva = []
+            for i in range(len(matriz[0])):
+                fila_nueva = []
+                for j in range(len(matriz)):
+                    fila_nueva.append(matriz[j][i])
+
+                matriz_nueva.append(fila_nueva)
+            return matriz_nueva
+    else:
+        return None
+
