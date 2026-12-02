@@ -94,8 +94,14 @@ def inserta_ordenado(lista_nombres: list[str], nombre: str) -> None:
     lista_nombres (list[str]): Lista de nombres ordenada por longitud.
     nombre (str): Nombre a insertar.
     """
-    
-
+    for i in range(len(lista_nombres) - 1):
+        if len(lista_nombres[i]) > len(lista_nombres[i + 1]):
+            return
+    for i in range(len(lista_nombres)):
+        if len(nombre) <= len(lista_nombres[i]):
+            lista_nombres.insert(i, nombre)
+            return  
+    lista_nombres.append(nombre)
 
 
 
