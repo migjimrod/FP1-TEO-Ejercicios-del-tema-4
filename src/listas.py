@@ -118,7 +118,27 @@ def busca_duplicados(lista: list) -> list:
     Devuelve:
     list: Lista con los elementos duplicados.
     """
-    # TODO: Implementa esta función:
-    # - usando count
-    # - usando slicing y sin usar count
-    pass
+    lista_repetida = []
+    for i in lista:
+        if lista.count(i)>=2:
+            if i not in lista_repetida:
+                lista_repetida.append(i)
+    return lista_repetida
+
+def busca_duplicados(lista: list) -> list:
+    """
+    Busca y devuelve una lista con los elementos duplicados en la lista recibida.
+
+    Parámetros:
+    lista (list): Lista en la que buscar duplicados.
+
+    Devuelve:
+    list: Lista con los elementos duplicados.
+    """
+    lista_repetida = []
+    for i in range(len(lista)):
+        if lista[i] in lista[i+1:]:
+            if lista[i] not in lista_repetida:
+                lista_repetida.append(lista[i])
+    return lista_repetida
+
